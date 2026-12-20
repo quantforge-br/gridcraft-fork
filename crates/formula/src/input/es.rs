@@ -37,6 +37,7 @@ pub(super) const DIALECT: Dialect = Dialect {
         (CellError::Spill, "#¡DESBORDAMIENTO!"),
         (CellError::Calc, "#¡CALC!"),
     ],
+    error_aliases: &[],
     table_items: ["#Todo", "#Datos", "#Encabezados", "#Totales", "#Esta fila"],
     functions: &[
         ("AVERAGE", "PROMEDIO"),
@@ -55,4 +56,5 @@ pub(super) const DIALECT: Dialect = Dialect {
         ("TRUE", "VERDADERO"),
         ("VLOOKUP", "BUSCARV"),
     ],
+    function_aliases: &[],
 };

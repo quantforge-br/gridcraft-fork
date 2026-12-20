@@ -10,6 +10,7 @@ use gridcraft_core::CellError;
 use crate::{Expr, ParseError, parser, same_name};
 
 mod es;
+mod pl;
 mod pt;
 
 /// Formula-entry syntax selected by the interface language. Interface languages without a
@@ -19,6 +20,7 @@ pub enum FormulaLocale {
     #[default]
     En,
     Es,
+    Pl,
     PtBr,
 }
 
@@ -32,24 +34,30 @@ pub(crate) struct Dialect {
     bool_false: &'static str,
     /// Every error literal, as this language spells it.
     errors: &'static [(CellError, &'static str)],
+    /// Further spellings accepted on entry only (Polish `#N/D!` next to `#N/D`).
+    error_aliases: &'static [(CellError, &'static str)],
     /// The local spellings of [`TABLE_ITEMS`], in the same order.
     table_items: [&'static str; 5],
     /// `(canonical, local)` for the functions spelled differently from English, sorted by the
     /// canonical name.
     functions: &'static [(&'static str, &'static str)],
+    /// `(canonical, local)` for further function spellings accepted on entry only; formulas
+    /// still show the [`Self::functions`] name (Portuguese `FREQUÊNCIA` next to `FREQÜÊNCIA`).
+    function_aliases: &'static [(&'static str, &'static str)],
 }
 
 /// Structured-reference specifiers in canonical syntax.
 const TABLE_ITEMS: [&str; 5] = ["#All", "#Data", "#Headers", "#Totals", "#This Row"];
 
 impl FormulaLocale {
-    pub const ALL: [Self; 3] = [Self::En, Self::Es, Self::PtBr];
+    pub const ALL: [Self; 4] = [Self::En, Self::Es, Self::Pl, Self::PtBr];
 
     /// The language's table; `None` for English, which is the canonical syntax itself.
     fn dialect(self) -> Option<&'static Dialect> {
         match self {
             Self::En => None,
             Self::Es => Some(&es::DIALECT),
+            Self::Pl => Some(&pl::DIALECT),
             Self::PtBr => Some(&pt::DIALECT),
         }
     }
@@ -79,13 +87,16 @@ impl FormulaLocale {
     }
 
     /// The canonical name of a local function name, case-insensitively (itself when it isn't one).
+    /// Entry-only spellings ([`Dialect::function_aliases`]) are read too.
     pub fn canonical_name(self, localized: &str) -> &str {
-        self.dialect().and_then(|d| d.functions.iter().find(|(_, local)| same_name(local, localized))).map_or(localized, |(en, _)| *en)
+        self.dialect()
+            .and_then(|d| d.functions.iter().chain(d.function_aliases).find(|(_, local)| same_name(local, localized)))
+            .map_or(localized, |(en, _)| *en)
     }
 
     /// `(canonical, local)` for every function this language spells differently from English,
-    /// sorted by the canonical name.
-    pub fn translations(self) -> &'static [(&'static str, &'static str)] {
+    /// sorted by the canonical name; functions not listed keep their English name.
+    pub fn aliases(self) -> &'static [(&'static str, &'static str)] {
         self.dialect().map_or(&[], |d| d.functions)
     }
 
@@ -122,6 +133,7 @@ impl FormulaLocale {
         let d = self.dialect()?;
         d.errors
             .iter()
+            .chain(d.error_aliases)
             .filter(|(_, local)| starts_with_ignore_case(text, local))
             .map(|(e, local)| (*e, local.chars().count()))
             .max_by_key(|(_, len)| *len)

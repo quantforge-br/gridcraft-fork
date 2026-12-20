@@ -7,6 +7,11 @@
 //! entry needs two agreeing signals. Entries marked `reviewed` were decided by hand from the page
 //! evidence and independent function-name references. Functions not listed keep their English name.
 //!
+//! Excel kept the pre-2009 diaeresis in two names: `FREQÜÊNCIA` and `SOMASEQÜÊNCIA` (Syntax and
+//! examples on the pt-br FREQUENCY and SERIESSUM pages; excel-translator lists the spelling
+//! without it only for Excel 2010). They are shown that way, and the current spelling
+//! `FREQUÊNCIA`/`SOMASEQUÊNCIA` is accepted on entry. `SEQUÊNCIA` (SEQUENCE) never had one.
+//!
 //! Sources for the other words:
 //! - bool/errors: https://support.microsoft.com/pt-br/excel/functions/error-type-function
 //! - errors.#GETTING_DATA: https://support.microsoft.com/pt-br/excel/functions/cubesetcount-function | tudoexcel.com.br
@@ -36,6 +41,7 @@ pub(super) const DIALECT: Dialect = Dialect {
         (CellError::Spill, "#DESPEJAR!"),
         (CellError::Calc, "#CALC!"),
     ],
+    error_aliases: &[],
     table_items: ["#Tudo", "#Dados", "#Cabeçalhos", "#Totais", "#Esta linha"],
     functions: &[
         ("ACCRINT", "JUROSACUM"),
@@ -503,4 +509,5 @@ pub(super) const DIALECT: Dialect = Dialect {
         ("Z.TEST", "TESTE.Z"),
         ("ZTEST", "TESTEZ"),
     ],
+    function_aliases: &[("FREQUENCY", "FREQUÊNCIA"), ("SERIESSUM", "SOMASEQUÊNCIA")],
 };

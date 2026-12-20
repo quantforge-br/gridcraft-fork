@@ -24,10 +24,26 @@ fn portuguese_formulas_read_and_show_like_brazilian_excel() {
 
 #[test]
 fn functions_passed_by_name_and_malformed_input() {
-    assert!(PtBr.translations().len() > 350);
+    assert!(PtBr.aliases().len() > 350);
     assert_eq!(canonical("AGRUPARPOR(A2:A9;B2:B9;soma)", PtBr), "GROUPBY(A2:A9,B2:B9,SUM)");
     assert_eq!(shown("_xlfn.GROUPBY(A2:A9,B2:B9,_xleta.SUM)", PtBr), "AGRUPARPOR(A2:A9;B2:B9;SOMA)");
     for bad in ["SOMA(1,", "{SOMA(1)}"] {
         assert!(parse_input(bad, PtBr, |_| false).is_err(), "{bad}");
     }
+}
+
+#[test]
+fn diaeresis_names_show_as_excel_and_accept_the_current_spelling() {
+    for (typed, english) in [
+        ("FREQÜÊNCIA(A1:A9;B1:B3)", "FREQUENCY(A1:A9,B1:B3)"),
+        ("frequência(A1:A9;B1:B3)", "FREQUENCY(A1:A9,B1:B3)"),
+        ("SOMASEQUÊNCIA(2;0;1;C1:C3)", "SERIESSUM(2,0,1,C1:C3)"),
+    ] {
+        assert_eq!(canonical(typed, PtBr), english, "{typed}");
+    }
+    assert_eq!(shown("FREQUENCY(A1:A9,B1:B3)+SERIESSUM(2,0,1,C1:C3)", PtBr), "FREQÜÊNCIA(A1:A9;B1:B3)+SOMASEQÜÊNCIA(2;0;1;C1:C3)");
+    // Only the listed names: SEQUENCE has no diaeresis, and other languages don't read them.
+    assert_eq!(canonical("SEQUÊNCIA(3)", PtBr), "SEQUENCE(3)");
+    assert_eq!(canonical("SEQÜÊNCIA(3)", PtBr), "SEQÜÊNCIA(3)");
+    assert_eq!(FormulaLocale::Es.canonical_name("FREQUÊNCIA"), "FREQUÊNCIA");
 }
