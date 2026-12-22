@@ -51,9 +51,9 @@ table specifiers with `;` between parts (`Tabela1[[#Nagłówki];[Kwota]]`). Engl
 error values typed in Polish mode are accepted. Cell values (`TRUE`, `#DIV/0!` in the grid) are
 still shown in English, as in Spanish.
 
-**Brazilian Portuguese** (`FormulaLocale::PtBr`) shows `FREQÜÊNCIA` and `SOMASEQÜÊNCIA` with the
-diaeresis, as Brazilian Excel still spells them, and also accepts the current spelling
-`FREQUÊNCIA`/`SOMASEQUÊNCIA` when a formula is typed.
+**Brazilian Portuguese** (`FormulaLocale::PtBr`) shows `FREQUÊNCIA` and `SOMASEQUÊNCIA` in the
+current orthography, and also accepts `FREQÜÊNCIA`/`SOMASEQÜÊNCIA`, the spelling with the
+diaeresis in Microsoft's Excel documentation, when a formula is typed.
 
 The cell editor, formula bar, Show Formulas, autocomplete, the Formula ribbon, Insert Function, and argument hints
 use the selected formula language. Common Spanish function help is translated; functions

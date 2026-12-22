@@ -7,10 +7,10 @@
 //! entry needs two agreeing signals. Entries marked `reviewed` were decided by hand from the page
 //! evidence and independent function-name references. Functions not listed keep their English name.
 //!
-//! Excel kept the pre-2009 diaeresis in two names: `FREQÜÊNCIA` and `SOMASEQÜÊNCIA` (Syntax and
-//! examples on the pt-br FREQUENCY and SERIESSUM pages; excel-translator lists the spelling
-//! without it only for Excel 2010). They are shown that way, and the current spelling
-//! `FREQUÊNCIA`/`SOMASEQUÊNCIA` is accepted on entry. `SEQUÊNCIA` (SEQUENCE) never had one.
+//! `FREQUÊNCIA` and `SOMASEQUÊNCIA` are shown in the current orthography, which dropped the
+//! diaeresis in 2009. Microsoft's pt-br FREQUENCY and SERIESSUM pages still write `FREQÜÊNCIA`
+//! and `SOMASEQÜÊNCIA` in their syntax and examples, so those are accepted on entry.
+//! `SEQUÊNCIA` (SEQUENCE) never had one.
 //!
 //! Sources for the other words:
 //! - bool/errors: https://support.microsoft.com/pt-br/excel/functions/error-type-function
@@ -208,7 +208,7 @@ pub(super) const DIALECT: Dialect = Dialect {
         ("FORECAST.ETS.STAT", "PREVISÃO.ETS.STAT"),
         ("FORECAST.LINEAR", "PREVISÃO.LINEAR"),
         ("FORMULATEXT", "FÓRMULATEXTO"),
-        ("FREQUENCY", "FREQÜÊNCIA"),
+        ("FREQUENCY", "FREQUÊNCIA"),
         ("FTEST", "TESTEF"),
         ("FV", "VF"),
         ("FVSCHEDULE", "VFPLANO"),
@@ -406,7 +406,7 @@ pub(super) const DIALECT: Dialect = Dialect {
         ("SEARCHB", "LOCALIZARB"),
         ("SECOND", "SEGUNDO"),
         ("SEQUENCE", "SEQUÊNCIA"),
-        ("SERIESSUM", "SOMASEQÜÊNCIA"),
+        ("SERIESSUM", "SOMASEQUÊNCIA"),
         ("SHEET", "PLAN"),
         ("SHEETS", "PLANS"),
         ("SIGN", "SINAL"),
@@ -509,5 +509,5 @@ pub(super) const DIALECT: Dialect = Dialect {
         ("Z.TEST", "TESTE.Z"),
         ("ZTEST", "TESTEZ"),
     ],
-    function_aliases: &[("FREQUENCY", "FREQUÊNCIA"), ("SERIESSUM", "SOMASEQUÊNCIA")],
+    function_aliases: &[("FREQUENCY", "FREQÜÊNCIA"), ("SERIESSUM", "SOMASEQÜÊNCIA")],
 };

@@ -42,7 +42,7 @@ pub(crate) struct Dialect {
     /// canonical name.
     functions: &'static [(&'static str, &'static str)],
     /// `(canonical, local)` for further function spellings accepted on entry only; formulas
-    /// still show the [`Self::functions`] name (Portuguese `FREQUÊNCIA` next to `FREQÜÊNCIA`).
+    /// still show the [`Self::functions`] name (Portuguese `FREQÜÊNCIA` next to `FREQUÊNCIA`).
     function_aliases: &'static [(&'static str, &'static str)],
 }
 
